@@ -8,7 +8,7 @@
             <Image 
                 Source="sfondo.png"
                 Aspect="Fill"
-                Opacity="0.3"
+                Opacity="0.4"
                 IsVisible="True"
                 HorizontalOptions="FillAndExpand"
                 VerticalOptions="FillAndExpand" />
@@ -34,7 +34,8 @@
                     HorizontalOptions="Center"
                     HorizontalTextAlignment="Center"
                     FontSize="80"
-                    FontFamily="Times New Roman" />
+                    FontFamily="Times New Roman"
+                    Margin="20"/>
 
                 <Button
                     Grid.Row="1"
@@ -45,7 +46,7 @@
                     Text="Acquisisci immagine da fotocamera"
                     Clicked="ImmagineFotocamera_Clicked_1"
                     VerticalOptions="Start"
-                    HorizontalOptions="Center" />
+                    HorizontalOptions="Center"/>
 
                 <Button
                     Grid.Row="1"
@@ -59,7 +60,6 @@
                     HorizontalOptions="Center" />
             </Grid>
 
-            <!-- Layout Fotocamera -->
             <VerticalStackLayout
                 Grid.Row="2"
                 Grid.ColumnSpan="2"

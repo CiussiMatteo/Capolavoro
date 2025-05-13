@@ -9,8 +9,12 @@ public static class GeminiService
     private static readonly string ApiKey = "AIzaSyCKBABXveTz85if6fbn6vUo0z3G5GF0tZk";
     private static readonly string Endpoint = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key={ApiKey}";
 
-    public static async Task<string> AnalizzaImmagine(string base64Image)
+    private static string? immagineSerializzataPersistente;
+
+    public static async Task<string> AnalizzaImmagine(string ImmagineSerializzata)
     {
+        immagineSerializzataPersistente = ImmagineSerializzata;
+
         using var client = new HttpClient();
         var requestBody = new
         {
@@ -26,7 +30,7 @@ public static class GeminiService
                             inline_data = new
                             {
                                 mime_type = "image/jpeg",
-                                data = base64Image
+                                data = ImmagineSerializzata
                             }
                         }
                     }
@@ -49,7 +53,8 @@ public static class GeminiService
 
     public static async Task<string> AnalizzaTesto(string prompt)
     {
-        string textEndpoint = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={ApiKey}";
+        if (string.IsNullOrEmpty(immagineSerializzataPersistente))
+            throw new InvalidOperationException("L'immagine non è stata ancora caricata. Analizza prima l'immagine.");
 
         using var client = new HttpClient();
         var requestBody = new
@@ -58,16 +63,24 @@ public static class GeminiService
             {
                 new
                 {
-                    parts = new[]
+                    parts = new object[]
                     {
-                        new { text = prompt }
+                        new { text = prompt },
+                        new
+                        {
+                            inline_data = new
+                            {
+                                mime_type = "image/jpeg",
+                                data = immagineSerializzataPersistente
+                            }
+                        }
                     }
                 }
             }
         };
 
         var content = new StringContent(JsonSerializer.Serialize(requestBody), Encoding.UTF8, "application/json");
-        var response = await client.PostAsync(textEndpoint, content);
+        var response = await client.PostAsync(Endpoint, content);
 
         if (!response.IsSuccessStatusCode)
         {

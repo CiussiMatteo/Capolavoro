@@ -4,25 +4,22 @@ namespace MauiApp1;
 
 public partial class RisultatoPage : ContentPage
 {
-    private string imageSource;
-    private string descrizioneAI;
+    private string descrizioneCorrente;
 
-    public RisultatoPage(string imageSource, string descrizioneAI)
+    public RisultatoPage(string ImmagineS, string descrizioneAI)
     {
         InitializeComponent();
-        this.imageSource = imageSource;
-        this.descrizioneAI = descrizioneAI;
+        descrizioneCorrente = descrizioneAI;
 
-        SelectedImage.Source = ImageSource.FromFile(imageSource);
-        DescrizioneLabel.Text = descrizioneAI;
-        UserInput.Text = descrizioneAI;
+        ImmagineSelezionata.Source = ImageSource.FromFile(ImmagineS);
+        AggiungiMessaggioGemini(descrizioneAI);
     }
 
     private async void Conferma_Clicked(object sender, EventArgs e)
     {
         try
         {
-            string testoFinale = UserInput.Text;
+            string testoFinale = InputUtenteEnt.Text;
 
             if (string.IsNullOrWhiteSpace(testoFinale))
             {
@@ -30,16 +27,57 @@ public partial class RisultatoPage : ContentPage
                 return;
             }
 
-            descrizioneAI = testoFinale;
+            descrizioneCorrente = testoFinale;
 
-            string rispostaGemini = await GeminiService.AnalizzaTesto($"Fornisci informazioni su questa opera d'arte: {descrizioneAI}. Includi dettagli sull'artista, il periodo storico/movimento artistico e 2-3 fatti interessanti o interpretazioni comuni.");
+            AggiungiMessaggioUtente(testoFinale);
 
-            InformazioniLabel.Text = rispostaGemini;
-            InformazioniLabel.IsVisible = true;
+            string rispostaGemini = await GeminiService.AnalizzaTesto(
+                $"Fornisci informazioni su questa opera d'arte: {descrizioneCorrente}. Includi dettagli sull'artista, il periodo storico/movimento artistico e 2-3 fatti interessanti o interpretazioni comuni."
+            );
+
+            AggiungiMessaggioGemini(rispostaGemini);
+
+            InputUtenteEnt.Text = "";
         }
         catch (Exception ex)
         {
             await DisplayAlert("Errore", $"Errore durante l'analisi testuale: {ex.Message}", "OK");
         }
+    }
+
+    private void AggiungiMessaggioUtente(string testo)
+    {
+        var label = new Label
+        {
+            Text = testo,
+            FontSize = 16,
+            TextColor = Colors.White,
+            BackgroundColor = Colors.SteelBlue,
+            Padding = 10,
+            HorizontalOptions = LayoutOptions.End,
+            HorizontalTextAlignment = TextAlignment.End,
+            MaximumWidthRequest = 600,
+            Margin = new Thickness(0, 5)
+        };
+
+        Chat.Children.Add(label);
+    }
+
+    private void AggiungiMessaggioGemini(string testo)
+    {
+        var label = new Label
+        {
+            Text = testo,
+            FontSize = 16,
+            TextColor = Colors.Black,
+            BackgroundColor = Colors.LightGray,
+            Padding = 10,
+            HorizontalOptions = LayoutOptions.Start,
+            HorizontalTextAlignment = TextAlignment.Start,
+            MaximumWidthRequest = 600,
+            Margin = new Thickness(0, 5)
+        };
+
+        Chat.Children.Add(label);
     }
 }
