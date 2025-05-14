@@ -46,7 +46,7 @@ namespace MauiApp1
                             var fotoStream = await foto.OpenReadAsync();
                             Immaginefotocamera.Source = ImageSource.FromStream(() => fotoStream);
                             ImmagineEBtnFotocamera.IsVisible = true;
-
+                        imagePath = foto.FullPath;
                     }
                 }
             }
