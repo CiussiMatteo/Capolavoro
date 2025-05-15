@@ -4,124 +4,111 @@
              x:Class="MauiApp1.MainPage">
 
     <Grid>
-        <Grid>
-            <Image 
-                Source="sfondo.png"
-                Aspect="Fill"
-                Opacity="0.4"
-                IsVisible="True"
-                HorizontalOptions="FillAndExpand"
-                VerticalOptions="FillAndExpand" />
+        <!-- Sfondo -->
+        <Image 
+            Source="sfondo.png"
+            Aspect="Fill"
+            Opacity="0.4"
+            IsVisible="True"
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="FillAndExpand" />
 
-            <Grid RowSpacing="5" ColumnSpacing="5" VerticalOptions="Start" HorizontalOptions="Center" MaximumHeightRequest="750" MaximumWidthRequest="800">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+        <!-- Scroll per contenuto adattabile -->
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20" HorizontalOptions="Center" VerticalOptions="StartAndExpand">
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
+                <!-- Titolo -->
                 <Label
                     Text="ART AI"
-                    Grid.Column="0"
-                    Grid.Row="0"
-                    Grid.ColumnSpan="2"
-                    VerticalOptions="Start"
                     HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
                     FontSize="80"
                     FontFamily="Times New Roman"
-                    Margin="20"/>
+                    FontAttributes="Bold"
+                    Margin="0,40,0,20" />
 
-                <Button
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    BackgroundColor="Wheat"
-                    TextColor="Black"
-                    x:Name="btnImmagineFotocamera"
-                    Text="Acquisisci immagine da fotocamera"
-                    Clicked="ImmagineFotocamera_Clicked_1"
-                    VerticalOptions="Start"
-                    HorizontalOptions="Center"/>
+                <!-- Bottoni iniziali -->
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <Button
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    BackgroundColor="Wheat"
-                    TextColor="Black"
-                    x:Name="btnImmagineDaGalleria"
-                    Text="Usa immagine da galleria"
-                    Clicked="ImmagineDaGalleria_Clicked"
-                    VerticalOptions="Center"
-                    HorizontalOptions="Center" />
-            </Grid>
+                    <Button
+                        Grid.Column="0"
+                        BackgroundColor="Wheat"
+                        TextColor="Black"
+                        x:Name="btnImmagineFotocamera"
+                        Text="Acquisisci immagine da fotocamera"
+                        Clicked="ImmagineFotocamera_Clicked_1"
+                        WidthRequest="270"/>
 
-            <VerticalStackLayout
-                Grid.Row="2"
-                Grid.ColumnSpan="2"
-                VerticalOptions="Center"
-                HorizontalOptions="Center"
-                IsVisible="False"
-                x:Name="ImmagineEBtnFotocamera"
-                Spacing="20"
-                Margin="0,30,0,0">
+                    <Button
+                        Grid.Column="1"
+                        BackgroundColor="Wheat"
+                        TextColor="Black"
+                        x:Name="btnImmagineDaGalleria"
+                        Text="Usa immagine da galleria"
+                        Clicked="ImmagineDaGalleria_Clicked"
+                        WidthRequest="200"/>
+                </Grid>
 
-                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
-                    <Border Padding="2" WidthRequest="500" HeightRequest="250">
-                        <Image x:Name="Immaginefotocamera" Aspect="AspectFit" />
-                    </Border>
+                <!-- Layout per immagine da fotocamera -->
+                <VerticalStackLayout
+                    x:Name="ImmagineEBtnFotocamera"
+                    IsVisible="False"
+                    Spacing="20"
+                    HorizontalOptions="Center">
+
+                    <Image x:Name="Immaginefotocamera"
+                           Aspect="AspectFit"
+                           HeightRequest="250"
+                           WidthRequest="300"
+                           HorizontalOptions="Center" />
 
                     <Button
                         x:Name="btnElimina"
                         Text="Elimina"
                         Clicked="btnElimina_Clicked"
-                        VerticalOptions="Center" />
-                </HorizontalStackLayout>
+                        BackgroundColor="LightCoral"
+                        HorizontalOptions="Center" />
 
-                <Button
-                    Text="Valida la selezione dell'immagine"
-                    x:Name="btnValidaFotocamera"
-                    Clicked="btnProcedi_Clicked"
-                    BackgroundColor="LightGreen"
-                    HorizontalOptions="Center"
-                    />
-            </VerticalStackLayout>
+                    <Button
+                        Text="Valida la selezione dell'immagine"
+                        x:Name="btnValidaFotocamera"
+                        Clicked="btnProcedi_Clicked"
+                        BackgroundColor="LightGreen"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
 
-            <VerticalStackLayout
-                Grid.Row="2"
-                Grid.ColumnSpan="2"
-                VerticalOptions="Center"
-                HorizontalOptions="Center"
-                IsVisible="False"
-                x:Name="ImgEBtnGalleria"
-                Spacing="20"
-                Margin="0,30,0,0">
+                <!-- Layout per immagine da galleria -->
+                <VerticalStackLayout
+                    x:Name="ImgEBtnGalleria"
+                    IsVisible="False"
+                    Spacing="20"
+                    HorizontalOptions="Center">
 
-                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
-                    <Border Padding="2" WidthRequest="500" HeightRequest="250">
-                        <Image x:Name="ImgGalleria" Aspect="AspectFit" />
-                    </Border>
+                    <Image x:Name="ImgGalleria"
+                           Aspect="AspectFit"
+                           HeightRequest="250"
+                           WidthRequest="300"
+                           HorizontalOptions="Center" />
 
                     <Button
                         x:Name="btnEliminaGalleria"
                         Text="Elimina"
                         Clicked="btnEliminaGalleria_Clicked"
-                        VerticalOptions="Center" />
-                </HorizontalStackLayout>
+                        BackgroundColor="LightCoral"
+                        HorizontalOptions="Center" />
 
-                <Button
-                    Text="Valida la selezione dell'immagine"
-                    x:Name="btnValidaGalleria"
-                    Clicked="btnProcedi_Clicked"
-                    BackgroundColor="LightGreen"
-                    HorizontalOptions="Center"
-                    />
+                    <Button
+                        Text="Valida la selezione dell'immagine"
+                        x:Name="btnValidaGalleria"
+                        Clicked="btnProcedi_Clicked"
+                        BackgroundColor="LightGreen"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
-
-        </Grid>
+        </ScrollView>
     </Grid>
 </ContentPage>

@@ -94,7 +94,7 @@ namespace MauiApp1
         private async void btnProcedi_Clicked(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(imagePath))
-            {
+            { 
                 try
                 {
                     byte[] imageBytes = File.ReadAllBytes(imagePath);

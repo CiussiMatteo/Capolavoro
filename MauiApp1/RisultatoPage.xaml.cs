@@ -35,7 +35,7 @@ public partial class RisultatoPage : ContentPage
                 $"Fornisci informazioni su questa opera d'arte: {descrizioneCorrente}. Includi dettagli sull'artista, il periodo storico/movimento artistico e 2-3 fatti interessanti o interpretazioni comuni."
             );
 
-            AggiungiMessaggioGemini(rispostaGemini);
+            AggiungiMessaggioGemini("ATTENZIONE, l'analisi di un opera d'arte senza contesto può essere molto difficile per un ai, controllare le risposte prima di affidarcisi \n" + rispostaGemini);
 
             InputUtenteEnt.Text = "";
         }
