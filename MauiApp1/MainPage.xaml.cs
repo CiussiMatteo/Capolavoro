@@ -43,9 +43,9 @@ namespace MauiApp1
                     var foto = await MediaPicker.CapturePhotoAsync();
                     if (foto != null)
                     {
-                            var fotoStream = await foto.OpenReadAsync();
-                            Immaginefotocamera.Source = ImageSource.FromStream(() => fotoStream);
-                            ImmagineEBtnFotocamera.IsVisible = true;
+                        var fotoStream = await foto.OpenReadAsync();
+                        Immaginefotocamera.Source = ImageSource.FromStream(() => fotoStream);
+                        ImmagineEBtnFotocamera.IsVisible = true;
                         imagePath = foto.FullPath;
                     }
                 }
