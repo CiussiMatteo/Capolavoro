@@ -4,7 +4,6 @@
              x:Class="MauiApp1.MainPage">
 
     <Grid>
-        <!-- Sfondo -->
         <Image 
             Source="sfondo.png"
             Aspect="Fill"
@@ -13,11 +12,9 @@
             HorizontalOptions="FillAndExpand"
             VerticalOptions="FillAndExpand" />
 
-        <!-- Scroll per contenuto adattabile -->
         <ScrollView>
             <VerticalStackLayout Padding="20" Spacing="20" HorizontalOptions="Center" VerticalOptions="StartAndExpand">
-
-                <!-- Titolo -->
+                
                 <Label
                     Text="ART AI"
                     HorizontalOptions="Center"
@@ -26,7 +23,6 @@
                     FontAttributes="Bold"
                     Margin="0,40,0,20" />
 
-                <!-- Bottoni iniziali -->
                 <Grid ColumnSpacing="20">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -38,21 +34,20 @@
                         BackgroundColor="Wheat"
                         TextColor="Black"
                         x:Name="btnImmagineFotocamera"
-                        Text="Acquisisci immagine da fotocamera"
+                        Text="Seleziona da fotocamera 📹"
                         Clicked="ImmagineFotocamera_Clicked_1"
-                        WidthRequest="270"/>
+                        WidthRequest="210"/>
 
                     <Button
                         Grid.Column="1"
                         BackgroundColor="Wheat"
                         TextColor="Black"
                         x:Name="btnImmagineDaGalleria"
-                        Text="Usa immagine da galleria"
+                        Text=" Seleziona da galleria 🖼️"
                         Clicked="ImmagineDaGalleria_Clicked"
-                        WidthRequest="200"/>
+                        WidthRequest="190"/>
                 </Grid>
 
-                <!-- Layout per immagine da fotocamera -->
                 <VerticalStackLayout
                     x:Name="ImmagineEBtnFotocamera"
                     IsVisible="False"
@@ -80,7 +75,6 @@
                         HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
-                <!-- Layout per immagine da galleria -->
                 <VerticalStackLayout
                     x:Name="ImgEBtnGalleria"
                     IsVisible="False"

@@ -30,14 +30,13 @@ public partial class RisultatoPage : ContentPage
             descrizioneCorrente = testoFinale;
 
             AggiungiMessaggioUtente(testoFinale);
-
+            InputUtenteEnt.Text = "";
             string rispostaGemini = await GeminiService.AnalizzaTesto(
-                $"Fornisci informazioni su questa opera d'arte: {descrizioneCorrente}. Includi dettagli sull'artista, il periodo storico/movimento artistico e 2-3 fatti interessanti o interpretazioni comuni."
+                $"{descrizioneCorrente}"
             );
 
-            AggiungiMessaggioGemini("ATTENZIONE, l'analisi di un opera d'arte senza contesto può essere molto difficile per un ai, controllare le risposte prima di affidarcisi \n" + rispostaGemini);
+            AggiungiMessaggioGemini(rispostaGemini);
 
-            InputUtenteEnt.Text = "";
         }
         catch (Exception ex)
         {
